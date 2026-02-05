@@ -1,0 +1,157 @@
+@font-face {
+  font-family: 'MyFont';
+  src: url('fonts/KnightWarrior-w16n8.otf') format('opentype');
+  font-display: swap;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.column {
+  position: absolute;
+  top: 5vh;
+  display: flex;
+  flex-direction: column;
+  gap: 10vh;
+}
+
+.col1 { left: 18vw; }
+.col2 { left: 4vw; }
+.col3 { right: 18vw; }
+.col4 { right: 4vw; }
+
+.die {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  font-family: 'MyFont', sans-serif;
+
+  height: 18vh;
+  width: 9vw;
+  background-color: brown;
+  color: white;
+  border-radius: 10px;
+  cursor: pointer;
+  z-index: 3;
+
+  box-shadow: 0 10px 0 rgba(0, 0, 0, 0.35);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.die:active {
+  transform: translateY(8px) scale(0.97);
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
+}
+
+#leftInfo, #rightInfo, #leftResult, #rightResult {
+  position: absolute;
+  text-align: center;
+  font-family: 'MyFont', sans-serif;
+  z-index: 10;
+  font-size: 2.5rem;
+  top: 6vh;
+}
+
+#leftInfo {
+  color: black;
+  left: 35%;
+}
+
+#rightInfo {
+  color: black;
+  right: 35%;
+}
+
+#leftResult {
+  color: white;
+  left: 30%;
+}
+
+#rightResult {
+  color: white;
+  right: 30%;
+}
+
+#rollpad {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: 70vh;
+  width: 50vw;
+  background-color: cornflowerblue;
+  z-index: 1;
+}
+
+#divider {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  height: 100vh;
+  width: 0.5vw;
+  background-color: black;
+}
+
+#roll {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+
+  height: 40vh;
+  width: 20vw;
+  background-color: rgb(213, 22, 140);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 2rem;
+  font-family: 'MyFont', sans-serif;
+  color: white;
+  border-radius: 14px;
+  cursor: pointer;
+
+  box-shadow: 0 12px 0 rgba(0, 0, 0, 0.4);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+#roll:active {
+  transform: translate(-50%, calc(-50% + 8px)) scale(0.97);
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.4);
+}
+
+@media (min-width: 600px) and (max-width: 1024px) {
+
+  .die {
+    width: 12vw;
+    height: 12vh;
+    font-size: 2.4rem;
+  }
+
+  #roll {
+    width: 30vw;
+    height: 30vh;
+    font-size: 2.5rem;
+  }
+
+  #rollpad {
+    width: 70vw;
+    height: 65vh;
+  }
+
+  .column {
+    gap: 8vh;
+  }
+}
